@@ -1,0 +1,45 @@
+# Strategy Configuration Examples
+
+momentum_strategy:
+  name: "Momentum Strategy"
+  description: "Momentum-based trading strategy"
+  fast_period: 20
+  slow_period: 50
+  momentum_period: 10
+  position_size: 0.95
+
+mean_reversion_strategy:
+  name: "Mean Reversion Strategy"
+  description: "Mean reversion trading strategy using Bollinger Bands"
+  window: 20
+  std_dev: 2.0
+  position_size: 0.95
+
+factor_strategy:
+  name: "Factor Based Strategy"
+  description: "Factor-based long-short strategy"
+  factor_name: "momentum"
+  long_quantile: 0.80
+  short_quantile: 0.20
+  position_size: 0.95
+
+ml_signal_strategy:
+  name: "ML Signal Strategy"
+  description: "Machine learning based trading signals"
+  model_type: "lightgbm"
+  signal_threshold: 0.5
+  update_frequency: 7
+  position_size: 0.95
+
+portfolio_construction:
+  method: "mean_variance"  # mean_variance, risk_parity, black_litterman
+  constraints:
+    max_position: 0.10
+    min_position: 0.01
+    allow_short: true
+
+backtest_settings:
+  initial_capital: 100000
+  commission: 0.001
+  slippage: 0.0005
+  rebalance_frequency: "monthly"

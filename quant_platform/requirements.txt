@@ -1,0 +1,61 @@
+# Core Data Science
+pandas>=1.5
+numpy>=1.23
+scipy>=1.9
+
+# Visualization
+matplotlib>=3.6
+plotly>=5.11
+seaborn>=0.12
+
+# Machine Learning
+scikit-learn>=1.2
+xgboost>=1.7
+lightgbm>=4.0
+tensorflow==2.15
+
+# Financial Data
+yfinance>=0.2.28
+pandas-datareader>=0.10
+statsmodels>=0.13
+arch>=5.3
+
+# Portfolio Optimization
+PyPortfolioOpt>=1.5.5
+cvxpy>=1.4
+
+# API Layer
+fastapi>=0.104
+uvicorn>=0.24
+pydantic>=2.0
+
+# Dashboard
+streamlit>=1.28
+
+# Utilities
+python-dotenv>=1.0
+pyyaml>=6.0
+requests>=2.31
+
+# Notebook
+jupyter>=1.0
+ipython>=8.12
+ipywidgets>=8.1
+
+# Logging
+python-json-logger>=2.0
+
+# Development
+pytest>=7.4
+pytest-cov>=4.1
+black>=23.7
+flake8>=6.0
+mypy>=1.4
+
+# Database
+sqlalchemy>=2.0
+psycopg2-binary>=2.9
+
+# Misc
+tqdm>=4.65
+joblib>=1.3

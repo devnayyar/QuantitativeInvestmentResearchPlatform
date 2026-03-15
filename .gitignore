@@ -1,0 +1,89 @@
+# Ignore patterns for Quantitative Platform
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Data & Database
+*.db
+*.sqlite
+*.sqlite3
+quant_platform.db
+data/
+raw_data/
+*.parquet
+*.pickle
+*.pkl
+
+# Logs
+logs/
+*.log
+
+# API
+.env
+.env.local
+.env.*.local
+api_keys.json
+
+# Docker
+.docker/
+docker-compose.override.yml
+Plan.txt
+documentation
+# Notebooks
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+documentation/
+# OS
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Temporary files
+*.tmp
+*.temp
+~*
+
+# Backup files
+*.bak
+*.backup
+*.orig

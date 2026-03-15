@@ -1,0 +1,100 @@
+# Quantitative Platform Configuration
+
+[database]
+# SQLite database file
+db_path = quant_platform.db
+
+# Enable WAL mode for better concurrency
+enable_wal = true
+
+[data_pipeline]
+# Market data configuration
+market_data:
+  - AAPL
+  - MSFT
+  - GOOGL
+  - AMZN
+  - NVDA
+  - META
+  - TSLA
+  - BRK.B
+  - JNJ
+  - V
+
+# Macro indicators
+macro_indicators:
+  - VIX
+  - DGS10  # 10-Year Treasury Yield
+  - FEDFUNDS  # Federal Funds Rate
+  - CPIAUCSL  # Consumer Price Index
+
+# Data refresh frequency (hours)
+refresh_frequency = 4
+
+[backtesting]
+# Initial capital for backtests
+initial_capital = 100000
+
+# Commission per trade (%)
+commission = 0.10
+
+# Slippage (bps)
+slippage = 5
+
+# Risk-free rate (annual)
+risk_free_rate = 0.02
+
+[portfolio]
+# Rebalancing frequency
+rebalance_frequency = monthly  # daily, weekly, monthly, quarterly
+
+# Maximum position size
+max_position_size = 0.10
+
+# Minimum position size
+min_position_size = 0.01
+
+[risk]
+# VaR confidence level
+var_confidence = 0.95
+
+# CVaR confidence level
+cvar_confidence = 0.95
+
+# Risk metrics calculation window (days)
+window = 252
+
+[ml_models]
+# Model type: xgboost, lightgbm, lstm
+default_model = lightgbm
+
+# Train/test split
+test_size = 0.2
+
+# Model update frequency (days)
+update_frequency = 7
+
+[api]
+# API server configuration
+host = 0.0.0.0
+port = 8000
+workers = 4
+
+# API keys (set environment variables)
+fred_api_key = ${FRED_API_KEY}
+alpha_vantage_key = ${ALPHA_VANTAGE_KEY}
+
+[dashboard]
+# Streamlit configuration
+port = 8501
+theme = light
+
+[logging]
+# Logging level: DEBUG, INFO, WARNING, ERROR
+level = INFO
+
+# Log file path
+log_file = logs/quant_platform.log
+
+# Max log file size (MB)
+max_size = 100

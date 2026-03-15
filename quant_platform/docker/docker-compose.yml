@@ -1,0 +1,93 @@
+# Docker Compose for Quantitative Platform
+
+version: '3.8'
+
+services:
+  # API Server
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: quant-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FRED_API_KEY=${FRED_API_KEY}
+      - ALPHA_VANTAGE_KEY=${ALPHA_VANTAGE_KEY}
+    volumes:
+      - ./quant_platform:/app/quant_platform
+      - ./logs:/app/logs
+    command: python -m uvicorn api.strategy_api:app --host 0.0.0.0 --port 8000
+    depends_on:
+      - postgres
+    networks:
+      - quant-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Streamlit Dashboard
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: quant-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./quant_platform:/app/quant_platform
+      - ./logs:/app/logs
+    command: streamlit run dashboard/streamlit_dashboard.py --server.port=8501 --server.address=0.0.0.0
+    networks:
+      - quant-network
+    depends_on:
+      - api
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: quant-postgres
+    environment:
+      - POSTGRES_USER=quant_user
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-quant_password}
+      - POSTGRES_DB=quant_platform
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - quant-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quant_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Optional: Jupyter Notebook for research
+  jupyter:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: quant-jupyter
+    ports:
+      - "8888:8888"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./quant_platform:/app/quant_platform
+      - ./notebooks:/app/notebooks
+    command: jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+    networks:
+      - quant-network
+
+volumes:
+  postgres_data:
+
+networks:
+  quant-network:
+    driver: bridge
